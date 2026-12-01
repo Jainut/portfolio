@@ -2,7 +2,7 @@
 titulo: "Tally"
 ano: 2026
 ordem: 4
-stack: ["JavaScript", "Supabase", "Node.js", "Baileys"]
+stack: ["Node.js", "Baileys", "Supabase", "PostgreSQL", "Render"]
 cor: "#a78bfa"
 visual: "contador"
 imagem: "tally.jpg"
@@ -10,8 +10,10 @@ imagem: "tally.jpg"
 
 ## Contexto
 
-Placar compartilhado para registrar contagens em grupo, como gols, dias de treino ou qualquer outra métrica definida pelo usuário.
+Placar compartilhado para registrar contagens em grupo, como gols da pelada ou dias de treino. Os pontos podem ser lançados pelo site ou direto no grupo do WhatsApp.
 
 ## Solução
 
-Cada participante tem um contador com ranking, total e líder atualizados em tempo real. Os dados ficam no **Supabase**, com escritas agrupadas por *debounce* para reduzir o número de requisições. Os registros também podem ser feitos por um bot de WhatsApp desenvolvido com **Baileys**.
+O site mostra ranking, total e líder, e sincroniza com o banco a cada 15 segundos. O bot de WhatsApp, em **Node.js** com **Baileys**, interpreta comandos como `!gol @pessoa`, `!menos` e `!placar` e responde no próprio grupo.
+
+Os pontos são somados direto no **Supabase (PostgreSQL)** por uma função SQL, o que evita perda de dados quando o site e o bot registram ao mesmo tempo. O bot roda no **Render**, com um endpoint de status para monitoramento.
