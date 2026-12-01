@@ -6,6 +6,9 @@ stack: ["Node.js", "Baileys", "Supabase", "PostgreSQL", "Render"]
 cor: "#a78bfa"
 visual: "contador"
 imagem: "tally.jpg"
+links:
+  - { label: "Código", url: "https://github.com/Jainut/tally" }
+  - { label: "Bot", url: "https://github.com/Jainut/tally/tree/main/bot" }
 ---
 
 ## Contexto
