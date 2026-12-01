@@ -1,0 +1,93 @@
+// Textos da interface em português e inglês.
+export type Lang = 'pt' | 'en';
+
+export const t = {
+  pt: {
+    cargo: 'Desenvolvedor full-stack',
+    nav: { projetos: 'Projetos', sobre: 'Sobre', contato: 'Contato' },
+    heroTexto: 'Desenvolvedor full-stack com foco em back-end, sistemas em tempo real e integração com hardware.',
+    heroSub: 'Técnico em Desenvolvimento de Sistemas · SENAI',
+    agoraAqui: 'horário local',
+    cv: 'Baixar currículo',
+    terminalDica: 'ou digite “ultron”',
+    status: {
+      titulo: 'Status',
+      online: 'operacional',
+      ultimoPush: 'Último push',
+      repos: 'Repositórios públicos',
+      linguagens: 'Linguagens',
+      ao_vivo: 'ao vivo do GitHub',
+      retrato: 'retrato do GitHub',
+    },
+    projetos: 'Projetos',
+    tecnologias: 'Tecnologias',
+    github: {
+      titulo: 'Atividade no GitHub', retrato: 'retrato', aoVivo: 'ao vivo',
+      contribuicoes: 'Contribuições no último ano', repos: 'Repositórios públicos',
+      sequencia: 'Maior sequência', dias: 'dias', ultimoPush: 'Último push',
+      contribuicao: 'contribuição', contribuicoesMin: 'contribuições',
+      diasAtivos: 'dias com contribuições', menos: 'Menos', mais: 'Mais',
+      linguagens: 'Linguagens', porRepo: 'por repositório público',
+    },
+    trajetoria: 'Trajetória',
+    agora: 'Agora',
+    atualizado: 'atualizado em',
+    sobre: 'Sobre',
+    sobreTexto:
+      'Sou técnico em Desenvolvimento de Sistemas pelo SENAI. Trabalho principalmente com Node.js, TypeScript e PostgreSQL, desenvolvendo APIs, integrações em tempo real com Socket.IO e MQTT e aplicações completas, do banco de dados ao deploy. Busco uma oportunidade em Suporte Técnico, Operações de TI ou Monitoramento (NOC).',
+    contato: 'Contato',
+    voltar: 'Projetos',
+    proximo: 'Próximo',
+    codigo: 'Código',
+    verOnline: 'Demo interativa',
+    tela: 'Tela do',
+    rel: { agora: 'agora mesmo', min: 'há {n} min', h: 'há {n} h', d: 'há {n} dias', d1: 'ontem' },
+  },
+  en: {
+    cargo: 'Full-stack developer',
+    nav: { projetos: 'Work', sobre: 'About', contato: 'Contact' },
+    heroTexto: 'Full-stack developer focused on back-end, real-time systems and hardware integration.',
+    heroSub: 'Systems Development Technician · SENAI, Brazil',
+    agoraAqui: 'local time',
+    cv: 'Download résumé',
+    terminalDica: 'or type “ultron”',
+    status: {
+      titulo: 'Status',
+      online: 'operational',
+      ultimoPush: 'Last push',
+      repos: 'Public repos',
+      linguagens: 'Languages',
+      ao_vivo: 'live from GitHub',
+      retrato: 'GitHub snapshot',
+    },
+    projetos: 'Work',
+    tecnologias: 'Tech stack',
+    github: {
+      titulo: 'GitHub activity', retrato: 'snapshot', aoVivo: 'live',
+      contribuicoes: 'Contributions in the last year', repos: 'Public repositories',
+      sequencia: 'Longest streak', dias: 'days', ultimoPush: 'Last push',
+      contribuicao: 'contribution', contribuicoesMin: 'contributions',
+      diasAtivos: 'days with contributions', menos: 'Less', mais: 'More',
+      linguagens: 'Languages', porRepo: 'by public repository',
+    },
+    trajetoria: 'Timeline',
+    agora: 'Now',
+    atualizado: 'updated',
+    sobre: 'About',
+    sobreTexto:
+      "I'm a Systems Development Technician (SENAI, Brazil). I work mainly with Node.js, TypeScript and PostgreSQL, building APIs, real-time integrations with Socket.IO and MQTT, and complete applications from database to deployment. I'm looking for an opportunity in IT Support, IT Operations or Network Operations (NOC).",
+    contato: 'Contact',
+    voltar: 'Work',
+    proximo: 'Next',
+    codigo: 'Code',
+    verOnline: 'Live demo',
+    tela: 'Screenshot of',
+    rel: { agora: 'just now', min: '{n} min ago', h: '{n} h ago', d: '{n} days ago', d1: 'yesterday' },
+  },
+} as const;
+
+// caminhos de cada idioma
+export const rotas = {
+  pt: { home: '', projeto: 'projetos/' },
+  en: { home: 'en/', projeto: 'en/projects/' },
+};

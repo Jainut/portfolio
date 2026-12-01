@@ -1,0 +1,211 @@
+---
+// Seção de atividade no GitHub: números, gráfico de contribuições e linguagens.
+// Renderiza o retrato salvo em src/data/github.json e, no navegador,
+// tenta atualizar com dados ao vivo (API do GitHub + API pública de contribuições).
+import { Icon } from 'astro-icon/components';
+import snap from '../data/github.json';
+import { site } from '../data/site';
+import { t, type Lang } from '../data/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tx = t[lang].github;
+const loc = lang === 'pt' ? 'pt-BR' : 'en-US';
+
+const CORES_LING: Record<string, string> = {
+  JavaScript: '#f1e05a', TypeScript: '#3178c6', 'C#': '#178600', Python: '#3572A5',
+  PHP: '#4F5D95', HTML: '#e34c26', CSS: '#663399', C: '#555555',
+};
+
+// --- contribuições: monta as semanas (domingo a sábado) ---
+const nivel = (n: number) => (n === 0 ? 0 : n <= 3 ? 1 : n <= 8 ? 2 : n <= 15 ? 3 : 4);
+const dias: Record<string, number> = snap.contribuicoes.dias;
+const ini = new Date(snap.contribuicoes.de + 'T12:00:00Z');
+const fim = new Date(snap.contribuicoes.ate + 'T12:00:00Z');
+const inicio = new Date(ini); inicio.setUTCDate(ini.getUTCDate() - ini.getUTCDay());
+const semanas: { data: string; n: number; fora: boolean }[][] = [];
+for (let d = new Date(inicio); d <= fim; d.setUTCDate(d.getUTCDate() + 1)) {
+  if (d.getUTCDay() === 0) semanas.push([]);
+  const iso = d.toISOString().slice(0, 10);
+  semanas.at(-1)!.push({ data: iso, n: dias[iso] ?? 0, fora: d < ini });
+}
+const meses = semanas.map((s, i) => {
+  const m = new Date(s[0].data + 'T12:00:00Z').getUTCMonth();
+  const ant = i > 0 ? new Date(semanas[i - 1][0].data + 'T12:00:00Z').getUTCMonth() : -1;
+  return m !== ant && i > 1 && i < semanas.length - 2 ? new Intl.DateTimeFormat(loc, { month: 'short', timeZone: 'UTC' }).format(new Date(s[0].data + 'T12:00:00Z')).replace('.', '') : '';
+});
+
+// maior sequência de dias seguidos com contribuição
+let maior = 0, atual = 0;
+semanas.flat().forEach((d) => { atual = d.n > 0 ? atual + 1 : 0; maior = Math.max(maior, atual); });
+const diasAtivos = Object.values(dias).filter((n) => n > 0).length;
+
+// linguagens
+const totLing = snap.linguagens.reduce((s, l) => s + l.repos, 0);
+const ling = snap.linguagens.map((l) => ({ ...l, pct: (l.repos / totLing) * 100, cor: CORES_LING[l.nome] ?? '#8a8a8a' }));
+const fmtDia = (iso: string) => new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'));
+---
+<section id="github" class="wrap scroll-mt-24 pt-6" data-reveal>
+  <div class="rounded-3xl border border-borda bg-superficie/60 p-6 md:p-8"
+    data-gh data-user={site.links.githubUser} data-lang={lang} data-rel={JSON.stringify(t[lang].rel)}
+    data-em={snap.ultimoPush.em} data-cores={JSON.stringify(CORES_LING)} data-txt={JSON.stringify(tx)}>
+
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <Icon name="simple-icons:github" class="size-5" />
+        <h2 class="font-medium">{tx.titulo}</h2>
+        <span class="flex items-center gap-1.5 rounded-full border border-borda px-2.5 py-0.5 font-mono text-[11px] text-suave">
+          <span class="size-1.5 rounded-full bg-[#3ddc84]"></span><span data-fonte>{tx.retrato}</span>
+        </span>
+      </div>
+      <a href={site.links.github} target="_blank" rel="noopener" class="group flex items-center gap-1 font-mono text-xs text-suave hover:text-texto">
+        @{site.links.githubUser} <Icon name="ph:arrow-up-right" class="size-3.5 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+      </a>
+    </div>
+
+    <!-- números -->
+    <dl class="mt-8 grid grid-cols-2 gap-6 md:grid-cols-4">
+      <div><dt class="text-sm text-suave">{tx.contribuicoes}</dt><dd class="mt-1 text-4xl font-medium tracking-[-0.03em]" data-total>{snap.contribuicoes.total}</dd></div>
+      <div><dt class="text-sm text-suave">{tx.repos}</dt><dd class="mt-1 text-4xl font-medium tracking-[-0.03em]" data-repos>{snap.reposPublicos}</dd></div>
+      <div><dt class="text-sm text-suave">{tx.sequencia}</dt><dd class="mt-1 text-4xl font-medium tracking-[-0.03em]"><span data-seq>{maior}</span> <span class="text-base text-suave">{tx.dias}</span></dd></div>
+      <div><dt class="text-sm text-suave">{tx.ultimoPush}</dt><dd class="mt-2 text-lg font-medium" data-push-quando>{fmtDia(snap.ultimoPush.em.slice(0, 10))}</dd><dd class="font-mono text-xs text-suave" data-push-repo>{snap.ultimoPush.repo}</dd></div>
+    </dl>
+
+    <!-- gráfico de contribuições -->
+    <div class="mt-10 overflow-x-auto pb-2" data-rolagem>
+      <div class="min-w-[680px]">
+        <div class="grid gap-[3px] font-mono text-[10px] text-suave" style={`grid-template-columns: repeat(${semanas.length}, minmax(0, 1fr))`} data-meses>
+          {meses.map((m) => <span class="h-4 whitespace-nowrap">{m}</span>)}
+        </div>
+        <div class="mt-1 grid gap-[3px]" style={`grid-template-columns: repeat(${semanas.length}, minmax(0, 1fr))`} data-heatmap>
+          {semanas.map((s) => (
+            <div class="grid grid-rows-7 gap-[3px]">
+              {s.map((d) => (
+                <span class:list={['aspect-square rounded-[3px]', d.fora && 'invisible']} data-nivel={nivel(d.n)} data-dia={d.data}
+                  title={`${d.n} ${d.n === 1 ? tx.contribuicao : tx.contribuicoesMin} · ${fmtDia(d.data)}`}></span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+    <div class="mt-3 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-suave">
+      <span><span data-ativos>{diasAtivos}</span> {tx.diasAtivos}</span>
+      <span class="flex items-center gap-1.5">{tx.menos}
+        {[0, 1, 2, 3, 4].map((n) => <span class="size-[11px] rounded-[3px]" data-nivel={n}></span>)}
+        {tx.mais}</span>
+    </div>
+
+    <!-- linguagens -->
+    <div class="mt-10 border-t border-borda pt-8">
+      <div class="flex items-baseline justify-between gap-4">
+        <h3 class="text-sm text-suave">{tx.linguagens}</h3>
+        <span class="font-mono text-[11px] text-suave">{tx.porRepo}</span>
+      </div>
+      <div class="mt-4 flex h-2.5 w-full overflow-hidden rounded-full bg-white/5" data-barra>
+        {ling.map((l) => <span style={`width:${l.pct}%;background:${l.cor}`} title={`${l.nome} ${l.pct.toFixed(0)}%`}></span>)}
+      </div>
+      <ul class="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm" data-legenda>
+        {ling.map((l) => (
+          <li class="flex items-center gap-2"><span class="size-2.5 rounded-full" style={`background:${l.cor}`}></span>{l.nome}<span class="font-mono text-xs text-suave">{l.pct.toFixed(0)}%</span></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  /* global: o gráfico ao vivo é recriado via JS */
+  [data-gh] [data-nivel='0'] { background: rgb(255 255 255 / 0.06); }
+  [data-gh] [data-nivel='1'] { background: #0e4429; }
+  [data-gh] [data-nivel='2'] { background: #006d32; }
+  [data-gh] [data-nivel='3'] { background: #26a641; }
+  [data-gh] [data-nivel='4'] { background: #39d353; }
+</style>
+
+<script>
+  const nivel = (n: number) => (n === 0 ? 0 : n <= 3 ? 1 : n <= 8 ? 2 : n <= 15 ? 3 : 4);
+
+  function relativo(iso: string, rel: Record<string, string>) {
+    const min = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+    if (min < 2) return rel.agora;
+    if (min < 60) return rel.min.replace('{n}', String(min));
+    const h = Math.round(min / 60);
+    if (h < 24) return rel.h.replace('{n}', String(h));
+    const d = Math.round(h / 24);
+    return d === 1 ? rel.d1 : rel.d.replace('{n}', String(d));
+  }
+
+  const comTempo = <T,>(p: Promise<T>, ms = 6000) =>
+    Promise.race([p, new Promise<never>((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+
+  async function atualizar() {
+    const box = document.querySelector<HTMLElement>('[data-gh]');
+    if (!box) return;
+    const q = (s: string) => box.querySelector<HTMLElement>(s)!;
+    const rel = JSON.parse(box.dataset.rel ?? '{}');
+    const txt = JSON.parse(box.dataset.txt ?? '{}');
+    const user = box.dataset.user;
+    const rolar = () => { const r = q('[data-rolagem]'); r.scrollLeft = r.scrollWidth; };
+    rolar();
+    if (box.dataset.em) q('[data-push-quando]').textContent = relativo(box.dataset.em, rel);
+    let vivo = false;
+
+    // repositórios e linguagens (API do GitHub)
+    try {
+      const repos = await comTempo(fetch(`https://api.github.com/users/${user}/repos?per_page=100&type=owner`).then((r) => (r.ok ? r.json() : Promise.reject())));
+      const ult = [...repos].sort((a: any, b: any) => +new Date(b.pushed_at) - +new Date(a.pushed_at))[0];
+      q('[data-repos]').textContent = String(repos.length);
+      if (ult) { q('[data-push-quando]').textContent = relativo(ult.pushed_at, rel); q('[data-push-repo]').textContent = ult.name; }
+      const cont: Record<string, number> = {};
+      repos.forEach((r: any) => { if (r.language) cont[r.language] = (cont[r.language] ?? 0) + 1; });
+      const tot = Object.values(cont).reduce((a, b) => a + b, 0);
+      const cores = JSON.parse(box.dataset.cores ?? '{}');
+      const lista = Object.entries(cont).sort((a, b) => b[1] - a[1]);
+      q('[data-barra]').innerHTML = lista.map(([n, c]) => `<span style="width:${(c / tot) * 100}%;background:${cores[n] ?? '#8a8a8a'}"></span>`).join('');
+      q('[data-legenda]').innerHTML = lista.map(([n, c]) =>
+        `<li class="flex items-center gap-2"><span class="size-2.5 rounded-full" style="background:${cores[n] ?? '#8a8a8a'}"></span>${n.replace(/[<>&]/g, '')}<span class="font-mono text-xs text-suave">${Math.round((c / tot) * 100)}%</span></li>`).join('');
+      vivo = true;
+    } catch { /* fica o retrato */ }
+
+    // contribuições (API pública com CORS)
+    try {
+      const dados = await comTempo(fetch(`https://github-contributions-api.jogruber.de/v4/${user}?y=last`).then((r) => (r.ok ? r.json() : Promise.reject())));
+      const mapa: Record<string, number> = {};
+      (dados.contributions ?? []).forEach((c: any) => (mapa[c.date] = c.count));
+      // reconstrói o gráfico com as últimas 52 semanas até hoje
+      const loc = box.dataset.lang === 'pt' ? 'pt-BR' : 'en-US';
+      const hoje = new Date(); hoje.setUTCHours(12, 0, 0, 0);
+      const ini = new Date(hoje); ini.setUTCDate(hoje.getUTCDate() - 364);
+      const inicio = new Date(ini); inicio.setUTCDate(ini.getUTCDate() - ini.getUTCDay());
+      const semanas: { data: string; n: number; fora: boolean }[][] = [];
+      for (let d = new Date(inicio); d <= hoje; d.setUTCDate(d.getUTCDate() + 1)) {
+        if (d.getUTCDay() === 0) semanas.push([]);
+        const iso = d.toISOString().slice(0, 10);
+        semanas[semanas.length - 1].push({ data: iso, n: mapa[iso] ?? 0, fora: d < ini });
+      }
+      let total = 0, ativos = 0, maior = 0, atual = 0;
+      semanas.flat().forEach((d) => { if (d.fora) return; total += d.n; if (d.n) ativos++; atual = d.n ? atual + 1 : 0; maior = Math.max(maior, atual); });
+      const fmt = (iso: string) => new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'));
+      const colunas = `repeat(${semanas.length}, minmax(0, 1fr))`;
+      const hm = q('[data-heatmap]'), ms = q('[data-meses]');
+      hm.style.gridTemplateColumns = colunas; ms.style.gridTemplateColumns = colunas;
+      hm.innerHTML = semanas.map((s) => `<div class="grid grid-rows-7 gap-[3px]">${s.map((d) =>
+        `<span class="aspect-square rounded-[3px]${d.fora ? ' invisible' : ''}" data-nivel="${nivel(d.n)}" title="${d.n} ${d.n === 1 ? txt.contribuicao : txt.contribuicoesMin} · ${fmt(d.data)}"></span>`).join('')}</div>`).join('');
+      ms.innerHTML = semanas.map((s, i) => {
+        const m = new Date(s[0].data + 'T12:00:00Z').getUTCMonth();
+        const ant = i > 0 ? new Date(semanas[i - 1][0].data + 'T12:00:00Z').getUTCMonth() : -1;
+        const r = m !== ant && i > 1 && i < semanas.length - 2 ? new Intl.DateTimeFormat(loc, { month: 'short', timeZone: 'UTC' }).format(new Date(s[0].data + 'T12:00:00Z')).replace('.', '') : '';
+        return `<span class="h-4 whitespace-nowrap">${r}</span>`;
+      }).join('');
+      q('[data-total]').textContent = String(dados.total?.lastYear ?? total);
+      q('[data-ativos]').textContent = String(ativos);
+      q('[data-seq]').textContent = String(maior);
+      vivo = true;
+    } catch { /* fica o retrato */ }
+
+    rolar();
+    if (vivo) q('[data-fonte]').textContent = txt.aoVivo;
+  }
+
+  document.addEventListener('astro:page-load', atualizar);
+</script>

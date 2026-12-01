@@ -1,0 +1,12 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Projeto from '../../components/Projeto.astro';
+export async function getStaticPaths() {
+  return (await getCollection('projetos')).map((p) => ({ params: { id: p.id }, props: { titulo: p.data.titulo } }));
+}
+const { id } = Astro.params;
+---
+<Base lang="pt" titulo={Astro.props.titulo} alternar={`${import.meta.env.BASE_URL}en/projects/${id}/`}>
+  <Projeto lang="pt" id={id} />
+</Base>

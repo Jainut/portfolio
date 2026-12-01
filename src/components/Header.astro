@@ -1,0 +1,36 @@
+---
+import { Icon } from 'astro-icon/components';
+import { site } from '../data/site';
+import { t, rotas, type Lang } from '../data/i18n';
+interface Props { lang: Lang; alternar: string }
+const { lang, alternar } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const home = `${base}${rotas[lang].home}`;
+const tx = t[lang];
+const nav = [
+  { href: `${home}#projetos`, label: tx.nav.projetos },
+  { href: `${home}#sobre`, label: tx.nav.sobre },
+  { href: `${home}#contato`, label: tx.nav.contato },
+];
+---
+<header class="fixed inset-x-0 top-0 z-50 bg-gradient-to-b from-fundo via-fundo/80 to-transparent">
+  <div class="wrap flex items-center justify-between gap-4 py-5">
+    <a href={home} class="leading-tight">
+      <span class="block text-[15px] font-medium">{site.nome}</span>
+      <span class="block text-[13px] text-suave">{tx.cargo}</span>
+    </a>
+    <nav class="flex items-center gap-1 rounded-full border border-borda bg-white/[0.04] p-1 text-sm backdrop-blur-xl max-md:hidden">
+      {nav.map((n) => (
+        <a href={n.href} class="rounded-full px-4 py-1.5 text-suave transition hover:bg-white/[0.07] hover:text-texto">{n.label}</a>
+      ))}
+    </nav>
+    <div class="flex items-center gap-2 text-sm">
+      <button type="button" data-abrir-terminal class="flex h-8 items-center gap-1.5 rounded-full border border-borda px-3 font-mono text-xs text-suave transition hover:text-texto" aria-label="Abrir terminal">
+        <Icon name="ph:terminal-window" class="size-4" /><span class="max-sm:hidden">Ctrl K</span>
+      </button>
+      <a href={alternar} class="flex h-8 items-center rounded-full border border-borda px-3 font-mono text-xs text-suave transition hover:text-texto" hreflang={lang === 'pt' ? 'en' : 'pt-BR'}>
+        {lang === 'pt' ? 'EN' : 'PT'}
+      </a>
+    </div>
+  </div>
+</header>

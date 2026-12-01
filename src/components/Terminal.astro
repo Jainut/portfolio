@@ -1,0 +1,197 @@
+---
+// Terminal no estilo do HUD do Ultron. Abre com Ctrl+K (ou Cmd+K),
+// pelo botão do topo, ou digitando "ultron" em qualquer lugar da página.
+import { getCollection } from 'astro:content';
+import { site } from '../data/site';
+import { rotas, type Lang } from '../data/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const projetos = (await getCollection('projetos')).sort((a, b) => a.data.ordem - b.data.ordem);
+const en = Object.fromEntries((await getCollection('projects')).map((p) => [p.id, p.data.titulo]));
+const dados = {
+  lang,
+  links: {
+    github: site.links.github,
+    linkedin: site.links.linkedin,
+    email: site.links.email,
+    cv: site.links.cv[lang] ? `${base}${site.links.cv[lang]}` : '',
+  },
+  projetos: projetos.map((p) => ({
+    nome: (lang === 'en' && en[p.id]) || p.data.titulo,
+    url: `${base}${rotas[lang].projeto}${p.id}/`,
+  })),
+  fuso: site.fuso,
+  cidade: site.cidade,
+};
+---
+<div id="terminal" class="fixed inset-0 z-[60] hidden items-start justify-center bg-black/60 px-4 pt-[12vh] backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Terminal" data-dados={JSON.stringify(dados)}>
+  <div class="w-full max-w-2xl overflow-hidden rounded-2xl border border-[#5ac8fa]/25 bg-[#060b12]/95 shadow-[0_0_80px_-20px_rgba(90,200,250,0.35)]">
+    <div class="flex items-center justify-between border-b border-[#5ac8fa]/15 px-4 py-3 font-mono text-[11px] tracking-[0.2em] text-[#5ac8fa]/80">
+      <span class="flex items-center gap-2"><span class="size-1.5 animate-pulse rounded-full bg-[#5ac8fa]"></span>ULTRON · TERMINAL</span>
+      <button type="button" data-fechar-terminal class="tracking-normal text-white/40 hover:text-white">esc</button>
+    </div>
+    <div id="terminal-saida" class="max-h-[50vh] space-y-1.5 overflow-y-auto px-4 py-4 font-mono text-[13px] leading-relaxed text-white/75"></div>
+    <div id="terminal-form" class="flex items-center gap-2 border-t border-[#5ac8fa]/15 px-4 py-3 font-mono text-[13px]">
+      <span class="text-[#5ac8fa]">henrique@portfolio:~$</span>
+      <input id="terminal-input" autocomplete="off" spellcheck="false" class="min-w-0 flex-1 bg-transparent text-[16px] text-white outline-none sm:text-[13px]" aria-label="Comando" />
+    </div>
+  </div>
+</div>
+
+<script>
+  type Dados = {
+    lang: 'pt' | 'en';
+    links: { github: string; linkedin: string; email: string; cv: string };
+    projetos: { nome: string; url: string }[];
+    fuso: string;
+    cidade: string;
+  };
+
+  const el = (id: string) => document.getElementById(id);
+  const dados = (): Dados => JSON.parse(el('terminal')?.dataset.dados ?? '{}');
+
+  const txt = {
+    pt: {
+      boasVindas: 'Digite <b>help</b> para ver os comandos.',
+      ajuda: [
+        ['sobre', 'resumo profissional'],
+        ['projetos', 'lista os projetos'],
+        ['contato', 'e-mail para contato'],
+        ['github', 'abre o GitHub'],
+        ['linkedin', 'abre o LinkedIn'],
+        ['cv', 'baixa o currículo'],
+        ['hora', 'horário local em Contagem'],
+        ['clear', 'limpa a tela'],
+        ['exit', 'fecha o terminal'],
+      ],
+      sobre: 'Henrique Gonçalves, desenvolvedor full-stack em Contagem, MG. Foco em back-end, sistemas em tempo real e integração com hardware.',
+      contato: 'E-mail:',
+      abrindo: 'Abrindo',
+      semCv: 'Currículo disponível por e-mail.',
+      ultron: 'Ultron: assistente de voz local. Digite projetos para ver os detalhes.',
+      sudo: 'Permissão negada.',
+      naoEncontrado: (c: string) => `comando não encontrado: ${c}. Digite <b>help</b>.`,
+      hora: (h: string, c: string) => `São ${h} em ${c}.`,
+    },
+    en: {
+      boasVindas: 'Type <b>help</b> to see the commands.',
+      ajuda: [
+        ['about', 'professional summary'],
+        ['projects', 'list the projects'],
+        ['contact', 'contact email'],
+        ['github', 'open GitHub'],
+        ['linkedin', 'open LinkedIn'],
+        ['cv', 'download the résumé'],
+        ['time', 'local time in Contagem'],
+        ['clear', 'clear the screen'],
+        ['exit', 'close the terminal'],
+      ],
+      sobre: 'Henrique Gonçalves, full-stack developer based in Contagem, Brazil. Focused on back-end, real-time systems and hardware integration.',
+      contato: 'Email:',
+      abrindo: 'Opening',
+      semCv: 'Résumé available by email.',
+      ultron: 'Ultron: a local voice assistant. Type projects to see the details.',
+      sudo: 'Permission denied.',
+      naoEncontrado: (c: string) => `command not found: ${c}. Type <b>help</b>.`,
+      hora: (h: string, c: string) => `It is ${h} in ${c}.`,
+    },
+  };
+
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  function escrever(html: string, cls = '') {
+    const saida = el('terminal-saida');
+    if (!saida) return;
+    const p = document.createElement('p');
+    p.className = cls;
+    p.innerHTML = html;
+    saida.appendChild(p);
+    saida.scrollTop = saida.scrollHeight;
+  }
+
+  const link = (url: string, rotulo: string) =>
+    `<a href="${esc(url)}" target="_blank" rel="noopener" class="text-[#5ac8fa] underline underline-offset-2">${esc(rotulo)}</a>`;
+
+  function abrir(url: string, rotulo: string, d: Dados) {
+    escrever(`${txt[d.lang].abrindo} ${link(url, rotulo)}…`);
+    try { window.open(url, '_blank', 'noopener'); } catch {}
+  }
+
+  function executar(entrada: string) {
+    const d = dados();
+    const tx = txt[d.lang];
+    const cmd = entrada.trim().toLowerCase();
+    escrever(`<span class="text-[#5ac8fa]">$</span> ${esc(entrada)}`, 'text-white');
+    if (!cmd) return;
+    const [nome] = cmd.split(/\s+/);
+    switch (nome) {
+      case 'help': case 'ajuda': case '?':
+        tx.ajuda.forEach(([c, desc]) => escrever(`<span class="inline-block w-24 text-white">${c}</span><span class="text-white/50">${desc}</span>`));
+        break;
+      case 'sobre': case 'about': case 'whoami':
+        escrever(tx.sobre); break;
+      case 'projetos': case 'projects': case 'ls':
+        d.projetos.forEach((p) => escrever(`→ <a href="${esc(p.url)}" class="text-[#5ac8fa] underline underline-offset-2" data-fechar-terminal>${esc(p.nome)}</a>`));
+        break;
+      case 'contato': case 'contact': case 'email':
+        escrever(`${tx.contato} ${link('mailto:' + d.links.email, d.links.email)}`); break;
+      case 'github': abrir(d.links.github, 'GitHub', d); break;
+      case 'linkedin': d.links.linkedin ? abrir(d.links.linkedin, 'LinkedIn', d) : escrever(tx.naoEncontrado(nome)); break;
+      case 'cv': case 'curriculo': case 'resume':
+        d.links.cv ? abrir(d.links.cv, 'CV', d) : escrever(tx.semCv); break;
+      case 'hora': case 'time': case 'date': {
+        const h = new Intl.DateTimeFormat(d.lang === 'pt' ? 'pt-BR' : 'en-US', { timeZone: d.fuso, hour: '2-digit', minute: '2-digit' }).format(new Date());
+        escrever(tx.hora(h, d.cidade)); break;
+      }
+      case 'ultron': escrever(tx.ultron); break;
+      case 'sudo': escrever(tx.sudo, 'text-[#ff6b6b]'); break;
+      case 'clear': case 'limpar': { const s = el('terminal-saida'); if (s) s.innerHTML = ''; break; }
+      case 'exit': case 'sair': fechar(); break;
+      default: escrever(tx.naoEncontrado(esc(nome)), 'text-white/50');
+    }
+  }
+
+  function abrirTerminal() {
+    const t = el('terminal');
+    if (!t || !t.classList.contains('hidden')) return;
+    t.classList.remove('hidden');
+    t.classList.add('flex');
+    const saida = el('terminal-saida');
+    if (saida && !saida.childElementCount) escrever(txt[dados().lang].boasVindas, 'text-[#5ac8fa]');
+    setTimeout(() => (el('terminal-input') as HTMLInputElement | null)?.focus(), 30);
+  }
+
+  function fechar() {
+    const t = el('terminal');
+    t?.classList.add('hidden');
+    t?.classList.remove('flex');
+  }
+
+  // atalhos globais (registrados uma vez só)
+  let buffer = '';
+  document.addEventListener('keydown', (e) => {
+    const aberto = !el('terminal')?.classList.contains('hidden');
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); aberto ? fechar() : abrirTerminal(); return; }
+    if (e.key === 'Escape' && aberto) { fechar(); return; }
+    const alvo = e.target as HTMLElement;
+    if (aberto || alvo.closest('input, textarea, [contenteditable]') || e.key.length !== 1) return;
+    buffer = (buffer + e.key.toLowerCase()).slice(-6);
+    if (buffer === 'ultron') { buffer = ''; abrirTerminal(); }
+  });
+
+  document.addEventListener('click', (e) => {
+    const alvo = e.target as HTMLElement;
+    if (alvo.closest('[data-abrir-terminal]')) abrirTerminal();
+    else if (alvo.closest('[data-fechar-terminal]') || alvo.id === 'terminal') fechar();
+  });
+
+  // Enter no campo executa o comando (sem <form>, pra não disparar navegação)
+  document.addEventListener('keydown', (e) => {
+    const input = e.target as HTMLInputElement;
+    if (input.id !== 'terminal-input' || e.key !== 'Enter') return;
+    e.preventDefault();
+    executar(input.value);
+    input.value = '';
+  });
+</script>

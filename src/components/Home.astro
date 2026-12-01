@@ -1,0 +1,124 @@
+---
+import { getCollection } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+import Capa from './Capa.astro';
+import GitHub from './GitHub.astro';
+import Tecnologias from './Tecnologias.astro';
+import { site, trajetoria, agora } from '../data/site';
+import { t, rotas, type Lang } from '../data/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tx = t[lang];
+const base = import.meta.env.BASE_URL;
+const projetos = (await getCollection('projetos')).sort((a, b) => a.data.ordem - b.data.ordem);
+const en = Object.fromEntries((await getCollection('projects')).map((p) => [p.id, p.data.titulo]));
+const titulo = (p: (typeof projetos)[number]) => (lang === 'en' && en[p.id]) || p.data.titulo;
+// o primeiro ocupa a largura toda; o último também, se sobrar sozinho na linha
+const largo = (i: number) => i === 0 || (i === projetos.length - 1 && (projetos.length - 1) % 2 === 1);
+const hora = new Intl.DateTimeFormat('pt-BR', { timeZone: site.fuso, hour: '2-digit', minute: '2-digit' }).format(new Date());
+---
+<!-- HERO -->
+<section class="relative overflow-hidden pt-32 pb-14 md:pt-40">
+  <div class="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_20%,transparent_70%)]"
+    style="background-image:linear-gradient(rgb(255 255 255/.035) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.035) 1px,transparent 1px);background-size:64px 64px"></div>
+  <div class="pointer-events-none absolute -top-40 left-1/2 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-white/[0.06] blur-[120px]"></div>
+
+  <div class="wrap relative">
+    <h1 class="text-[clamp(3.4rem,10vw,8.5rem)] font-medium leading-[0.92] tracking-[-0.05em]" data-reveal>
+      Henrique <span class="destaque">Gonçalves.</span>
+    </h1>
+    <p class="mt-8 max-w-[34ch] text-[clamp(1.4rem,2.6vw,2.1rem)] leading-[1.2] tracking-[-0.02em]" data-reveal>{tx.heroTexto}</p>
+    <p class="mt-6 text-sm text-suave" data-reveal>{tx.heroSub}</p>
+    <div class="mt-8 flex flex-wrap items-center gap-3 text-sm" data-reveal>
+      <a href="#projetos" class="rounded-full bg-texto px-5 py-2.5 font-medium text-fundo transition hover:bg-white">{tx.nav.projetos}</a>
+      {site.links.cv[lang] && <a href={`${base}${site.links.cv[lang]}`} target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-full border border-borda px-5 py-2.5 text-texto transition hover:bg-white/[0.06]"><Icon name="ph:download-simple" class="size-4" />{tx.cv}</a>}
+      <button type="button" data-abrir-terminal class="inline-flex items-center gap-2 rounded-full border border-borda px-5 py-2.5 font-mono text-xs text-suave transition hover:text-texto">
+        <Icon name="ph:terminal-window" class="size-4" /><span class="max-sm:hidden">Ctrl K <span class="text-suave/60">{tx.terminalDica}</span></span><span class="sm:hidden">Terminal</span>
+      </button>
+      <span class="inline-flex items-center gap-2 px-2 font-mono text-xs text-suave">
+        <span class="size-1.5 rounded-full bg-[#3ddc84]"></span>{site.cidade} · <span data-relogio data-fuso={site.fuso}>{hora}</span> {tx.agoraAqui}
+      </span>
+    </div>
+  </div>
+</section>
+
+<GitHub lang={lang} />
+
+<!-- PROJETOS -->
+<section id="projetos" class="wrap scroll-mt-24 pt-32">
+  <h2 class="text-sm text-suave" data-reveal>{tx.projetos}</h2>
+  <div class="mt-6 grid gap-x-6 gap-y-14 md:grid-cols-2">
+    {projetos.map((p, i) => (
+      <a href={`${base}${rotas[lang].projeto}${p.id}/`} class:list={['group block', largo(i) && 'md:col-span-2']} data-reveal>
+        <Capa visual={p.data.visual} cor={p.data.cor} grande={largo(i)} imagem={p.data.imagem} alt={`${tx.tela} ${titulo(p)}`} />
+        <div class="mt-5 flex items-center justify-between gap-4">
+          <h3 class="text-[clamp(1.3rem,2vw,1.6rem)] font-medium tracking-[-0.02em]">{titulo(p)}</h3>
+          <Icon name="ph:arrow-up-right" class="size-5 shrink-0 text-suave transition duration-500 ease-suave group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-texto" />
+        </div>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {p.data.stack.map((s) => <li class="tag">{s}</li>)}
+        </ul>
+      </a>
+    ))}
+  </div>
+</section>
+
+<!-- AGORA + TRAJETÓRIA -->
+<section class="wrap pt-40">
+  <div class="grid gap-16 md:grid-cols-12">
+    <div class="md:col-span-5">
+      <div class="flex items-baseline justify-between gap-4">
+        <h2 class="text-sm text-suave" data-reveal>{tx.agora}</h2>
+        <span class="font-mono text-[11px] text-suave/70" data-reveal>{tx.atualizado} {agora.atualizado[lang]}</span>
+      </div>
+      <dl class="mt-6 divide-y divide-borda border-y border-borda" data-reveal-stagger>
+        {agora.itens.map((it) => (
+          <div class="grid grid-cols-[7.5rem_1fr] gap-4 py-5">
+            <dt class="text-sm text-suave">{it.rotulo[lang]}</dt>
+            <dd class="text-lg leading-snug">{it.texto[lang]}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="md:col-span-6 md:col-start-7">
+      <h2 class="text-sm text-suave" data-reveal>{tx.trajetoria}</h2>
+      <ol class="relative mt-6 border-l border-borda pl-8" data-reveal-stagger>
+        {trajetoria.map((e, i) => (
+          <li class="relative pb-9 last:pb-0">
+            <span class:list={['absolute -left-[2.3rem] top-1.5 size-2.5 rounded-full border-2 border-fundo', i === trajetoria.length - 1 ? 'bg-texto' : 'bg-suave/60']}></span>
+            <span class="font-mono text-[12px] text-suave">{e.data[lang]}</span>
+            <h3 class="mt-1 text-xl font-medium tracking-[-0.02em]">{e.titulo[lang]}</h3>
+            <p class="mt-1 text-suave">{e.texto[lang]}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="wrap scroll-mt-24 pt-40">
+  <div class="grid gap-10 md:grid-cols-12">
+    <h2 class="text-sm text-suave md:col-span-3" data-reveal>{tx.sobre}</h2>
+    <div class="md:col-span-9">
+      <p class="max-w-[52ch] text-[clamp(1.3rem,2.1vw,1.75rem)] leading-[1.35] tracking-[-0.015em]" data-reveal>{tx.sobreTexto}</p>
+    </div>
+  </div>
+</section>
+
+<Tecnologias lang={lang} />
+
+<script>
+  function relogio() {
+    document.querySelectorAll<HTMLElement>('[data-relogio]').forEach((el) => {
+      el.textContent = new Intl.DateTimeFormat('pt-BR', { timeZone: el.dataset.fuso, hour: '2-digit', minute: '2-digit' }).format(new Date());
+    });
+  }
+  document.addEventListener('astro:page-load', relogio);
+  setInterval(relogio, 20000);
+</script>
+
+<style>
+  a:hover :global(.janela) { transform: translate(-50%, -3%); }
+</style>

@@ -1,0 +1,54 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+import Capa from './Capa.astro';
+import { t, rotas, type Lang } from '../data/i18n';
+interface Props { lang: Lang; id: string }
+const { lang, id } = Astro.props;
+const tx = t[lang];
+const base = import.meta.env.BASE_URL;
+const projetos = (await getCollection('projetos')).sort((a, b) => a.data.ordem - b.data.ordem);
+const i = projetos.findIndex((p) => p.id === id);
+const projeto = projetos[i];
+const proximo = projetos[(i + 1) % projetos.length];
+const d = projeto.data;
+const enEntry = lang === 'en' ? await getEntry('projects', id) : undefined;
+const { Content } = await render(enEntry ?? projeto);
+const titulo = (lang === 'en' && enEntry?.data.titulo) || d.titulo;
+const enProx = lang === 'en' ? await getEntry('projects', proximo.id) : undefined;
+const tituloProx = enProx?.data.titulo || proximo.data.titulo;
+---
+<article class="wrap pt-36">
+  <a href={`${base}${rotas[lang].home}#projetos`} class="group inline-flex items-center gap-2 text-sm text-suave hover:text-texto">
+    <Icon name="ph:arrow-left" class="size-4 transition group-hover:-translate-x-1" /> {tx.voltar}
+  </a>
+
+  <div class="mt-10 flex flex-wrap items-end justify-between gap-6">
+    <h1 class="text-[clamp(2.6rem,7vw,5.5rem)] font-medium leading-[1] tracking-[-0.045em]" data-reveal>{titulo}</h1>
+    <div class="flex gap-5 pb-2 text-sm" data-reveal>
+      {d.links.map((l) => <a href={l.url} target="_blank" rel="noopener" class="group flex items-center gap-1 text-suave hover:text-texto">{l.label === 'Código' ? tx.codigo : l.label === 'Demo' ? tx.verOnline : l.label} <Icon name="ph:arrow-up-right" class="size-3.5" /></a>)}
+    </div>
+  </div>
+
+  <div class="mt-12" data-reveal><Capa visual={d.visual} cor={d.cor} grande imagem={d.imagem} alt={`${tx.tela} ${titulo}`} /></div>
+
+  <div class="mt-16 grid gap-10 md:grid-cols-12">
+    <div class="md:col-span-3" data-reveal>
+      <p class="text-sm text-suave">{d.ano}</p>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {d.stack.map((s) => <li class="tag">{s}</li>)}
+      </ul>
+    </div>
+    <div class="materia max-w-[62ch] md:col-span-8 md:col-start-5" data-reveal>
+      <Content />
+    </div>
+  </div>
+
+  <a href={`${base}${rotas[lang].projeto}${proximo.id}/`} class="group mt-32 flex items-center justify-between gap-6 border-t border-borda pt-8">
+    <span>
+      <span class="block text-sm text-suave">{tx.proximo}</span>
+      <span class="mt-2 block text-[clamp(1.8rem,4vw,3rem)] font-medium tracking-[-0.03em]">{tituloProx}</span>
+    </span>
+    <Icon name="ph:arrow-right" class="size-7 text-suave transition duration-500 group-hover:translate-x-2 group-hover:text-texto" />
+  </a>
+</article>

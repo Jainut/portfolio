@@ -1,0 +1,27 @@
+---
+// Tecnologias agrupadas por área. Edite a lista em src/data/site.ts (tecnologias).
+import { Icon } from 'astro-icon/components';
+import { tecnologias } from '../data/site';
+import { t, type Lang } from '../data/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<section id="tecnologias" class="wrap scroll-mt-24 pt-40">
+  <div class="grid gap-10 md:grid-cols-12">
+    <h2 class="text-sm text-suave md:col-span-3" data-reveal>{t[lang].tecnologias}</h2>
+    <div class="divide-y divide-borda border-y border-borda md:col-span-9" data-reveal-stagger>
+      {tecnologias.map((g) => (
+        <div class="grid gap-4 py-6 sm:grid-cols-[11rem_1fr]">
+          <h3 class="pt-1.5 text-sm text-suave">{g.area[lang]}</h3>
+          <ul class="flex flex-wrap gap-2">
+            {g.itens.map((it) => (
+              <li class="tech group flex items-center gap-2 rounded-full border border-borda bg-superficie/60 py-1.5 pl-2.5 pr-3.5 text-sm transition hover:border-white/20" style={`--marca:${it.cor}`}>
+                <Icon name={it.icone} class="size-4 text-suave transition group-hover:text-[var(--marca)]" />{it.nome}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
