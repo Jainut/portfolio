@@ -12,7 +12,7 @@ links:
 
 ## Contexto
 
-Assistente de voz pessoal que roda localmente, sem depender de serviços em nuvem.
+Assistente de voz pessoal que roda localmente, sem depender de serviços em nuvem (Roda modelo local).
 
 ## Solução
 

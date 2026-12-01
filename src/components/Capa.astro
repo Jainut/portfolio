@@ -1,6 +1,5 @@
 ---
-// Capa de cada projeto: uma "janela" com um mock da interface.
-// Quando tiver prints reais, troque o conteúdo da janela por <img src="..." />.
+
 interface Props { visual: string; cor: string; grande?: boolean; imagem?: string; alt?: string }
 const { visual, cor, grande = false, imagem, alt = '' } = Astro.props;
 const base = import.meta.env.BASE_URL;
