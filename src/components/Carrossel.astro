@@ -1,5 +1,5 @@
 ---
-// Carrossel de projetos: 3 por vez no desktop, setas para avançar,
+// Carrossel de projetos: 3 por vez no desktop, setas laterais no hover,
 // arrastar com o mouse e deslizar no celular.
 import { getCollection } from 'astro:content';
 import { Icon } from 'astro-icon/components';
@@ -14,27 +14,24 @@ const en = Object.fromEntries((await getCollection('projects')).map((p) => [p.id
 const titulo = (p: (typeof projetos)[number]) => (lang === 'en' && en[p.id]) || p.data.titulo;
 ---
 <section id="projetos" class="scroll-mt-24 pt-32" data-carrossel>
-  <div class="wrap flex items-end justify-between gap-6">
+  <div class="wrap">
     <div>
       <h2 class="text-sm text-suave" data-reveal>{tx.projetos}</h2>
       <p class="mt-3 text-[clamp(1.8rem,3.4vw,2.8rem)] font-medium leading-[1.05] tracking-[-0.035em]" data-reveal>{tx.projetosTitulo}</p>
     </div>
-    <div class="flex shrink-0 items-center gap-2" data-reveal>
-      <button type="button" data-anterior aria-label={tx.anterior}
-        class="grid size-12 place-items-center rounded-full border border-borda text-texto transition hover:border-white/30 hover:bg-white/[0.06] disabled:pointer-events-none disabled:opacity-30">
-        <Icon name="ph:arrow-left" class="size-5" />
-      </button>
-      <button type="button" data-proximo aria-label={tx.proximoProjeto}
-        class="grid size-12 place-items-center rounded-full bg-texto text-fundo transition hover:scale-105 disabled:pointer-events-none disabled:opacity-30">
-        <Icon name="ph:arrow-right" class="size-5" />
-      </button>
-    </div>
   </div>
 
-  <div class="trilho mt-10 flex cursor-grab gap-6 overflow-x-auto pb-6 active:cursor-grabbing" data-trilho tabindex="0" aria-label={tx.projetos}>
+  <div class="palco relative mt-10">
+    <button type="button" data-anterior aria-label={tx.anterior} class="seta seta-esq grid size-14 place-items-center rounded-full border border-white/15 bg-black/55 text-white shadow-2xl backdrop-blur-xl hover:bg-white hover:text-black">
+      <Icon name="ph:arrow-left" class="size-6" />
+    </button>
+    <button type="button" data-proximo aria-label={tx.proximoProjeto} class="seta seta-dir grid size-14 place-items-center rounded-full border border-white/15 bg-black/55 text-white shadow-2xl backdrop-blur-xl hover:bg-white hover:text-black">
+      <Icon name="ph:arrow-right" class="size-6" />
+    </button>
+  <div class="trilho flex cursor-grab gap-6 overflow-x-auto pb-6 active:cursor-grabbing" data-trilho tabindex="0" aria-label={tx.projetos}>
     {projetos.map((p) => (
       <a href={`${base}${rotas[lang].projeto}${p.id}/`} class="cartao group relative shrink-0 snap-start" style={`--cor:${p.data.cor}`} draggable="false">
-        <div class="midia relative aspect-[4/3] overflow-hidden rounded-3xl border border-borda bg-superficie">
+        <div class="midia relative aspect-[16/10] overflow-hidden rounded-3xl border border-borda bg-superficie">
           {p.data.imagem ? (
             <img src={`${base}img/${p.data.imagem}`} alt={`${tx.tela} ${titulo(p)}`} loading="lazy" decoding="async" draggable="false"
               class="absolute inset-0 size-full object-cover object-left-top transition-transform duration-[900ms] ease-suave group-hover:scale-[1.06]" />
@@ -60,6 +57,7 @@ const titulo = (p: (typeof projetos)[number]) => (lang === 'en' && en[p.id]) || 
       </a>
     ))}
   </div>
+  </div>
 
   <!-- progresso -->
   <div class="wrap">
@@ -70,7 +68,6 @@ const titulo = (p: (typeof projetos)[number]) => (lang === 'en' && en[p.id]) || 
 <style>
   /* o trilho começa alinhado ao conteúdo e "vaza" até a borda direita da tela */
   .trilho {
-    --margem: max(clamp(1.25rem, 4vw, 2.5rem), calc((100vw - 76rem) / 2 + clamp(1.25rem, 4vw, 2.5rem)));
     padding-inline: var(--margem);
     scroll-padding-inline: var(--margem);
     scroll-snap-type: x mandatory;
@@ -81,11 +78,27 @@ const titulo = (p: (typeof projetos)[number]) => (lang === 'en' && en[p.id]) || 
   .trilho.arrastando { scroll-snap-type: none; }
   .trilho.arrastando .cartao { pointer-events: none; }
   /* 3 cartões por vez dentro da largura do conteúdo */
-  .cartao {
-    width: calc((min(100vw, 76rem) - 2 * clamp(1.25rem, 4vw, 2.5rem) - 2 * 1.5rem) / 3);
+  .palco {
+    --gutter: clamp(1.25rem, 4vw, 2.5rem);
+    --margem: max(var(--gutter), calc((100vw - 76rem) / 2 + var(--gutter)));
+    --w: calc((min(100vw, 76rem) - 2 * var(--gutter) - 2 * 1.5rem) / 3);
   }
-  @media (max-width: 1024px) { .cartao { width: calc((100vw - 2 * clamp(1.25rem, 4vw, 2.5rem) - 1.5rem) / 2); } }
-  @media (max-width: 640px) { .cartao { width: 84vw; } }
+  @media (max-width: 1024px) { .palco { --w: calc((100vw - 2 * var(--gutter) - 1.5rem) / 2); } }
+  @media (max-width: 640px) { .palco { --w: 84vw; } }
+  .cartao { width: var(--w); }
+
+  /* setas por cima dos cartões, centralizadas na imagem; aparecem no hover */
+  .seta {
+    position: absolute; z-index: 10;
+    top: calc(var(--w) * 5 / 16);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.35s, transform 0.45s var(--ease-suave), background-color 0.2s, color 0.2s;
+  }
+  .seta-esq { left: calc(var(--margem) + 1rem); transform: translate(-12px, -50%); }
+  .seta-dir { right: calc(var(--margem) + 1rem); transform: translate(12px, -50%); }
+  .palco:hover .seta:not(:disabled), .seta:focus-visible:not(:disabled) { opacity: 1; pointer-events: auto; transform: translate(0, -50%); }
+  .palco:hover .seta:not(:disabled):hover { transform: translate(0, -50%) scale(1.1); }
+  @media (hover: none) { .seta { display: none; } }
 
   .midia { transition: transform 0.6s var(--ease-suave), border-color 0.4s, box-shadow 0.6s var(--ease-suave); }
   .cartao:hover .midia, .cartao:focus-visible .midia {
