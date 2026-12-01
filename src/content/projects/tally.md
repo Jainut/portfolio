@@ -1,10 +1,13 @@
 ---
+titulo: "Tally"
 ---
 
 ## Context
 
-Shared scoreboard for group counts, such as goals, workout days or any other metric defined by the user.
+Shared scoreboard for group counts, such as pickup soccer goals or workout days. Points can be logged from the website or directly in a WhatsApp group.
 
 ## Solution
 
-Each participant has a counter with ranking, total and leader updated in real time. Data is stored in **Supabase**, with debounced writes to reduce the number of requests. Entries can also be logged through a WhatsApp bot built with **Baileys**.
+The website shows ranking, total and leader, and syncs with the database every 15 seconds. The WhatsApp bot, built with **Node.js** and **Baileys**, parses commands such as `!gol @person`, `!menos` and `!placar` and replies in the group.
+
+Points are added directly in **Supabase (PostgreSQL)** through a SQL function, which prevents lost updates when the website and the bot write at the same time. The bot runs on **Render**, with a status endpoint for monitoring.
