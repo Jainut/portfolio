@@ -1,7 +1,7 @@
 ---
 titulo: "StudyVest"
 ano: 2026
-ordem: 3
+ordem: 4
 stack: ["React", "TypeScript", "Express", "Prisma", "PostgreSQL", "Docker"]
 cor: "#34d399"
 visual: "revisao"

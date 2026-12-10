@@ -11,7 +11,7 @@ const projetos = defineCollection({
     ordem: z.number(), // ordem na home (1 = primeiro, ocupa a largura toda)
     stack: z.array(z.string()),
     cor: z.string(), // cor de destaque do projeto (hex)
-    visual: z.enum(['ferramentas', 'contador', 'sinal', 'chat', 'tabela', 'voz', 'revisao']), // desenho da capa
+    visual: z.enum(['ferramentas', 'contador', 'sinal', 'chat', 'tabela', 'voz', 'revisao', 'monitoramento']), // desenho da capa
     imagem: z.string().optional(), // print real em public/img/ (substitui o mock da capa)
     // links de código/demo; deixe vazio se o projeto não tiver repositório público
     links: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),

@@ -66,11 +66,15 @@ export const tecnologias = [
 
 // Trajetória: datas tiradas dos seus repositórios no GitHub.
 export const trajetoria = [
-  { data: { pt: 'out 2025', en: 'Oct 2025' }, titulo: { pt: 'Primeiros projetos', en: 'First projects' }, texto: { pt: 'Atividades do curso técnico em C# e versionamento com Git.', en: 'Technical course assignments in C# and version control with Git.' } },
+  { data: { pt: 'fev 2025', en: 'Feb 2025' }, titulo: { pt: 'Início do Técnico', en: 'Technical degree' }, texto: { pt: 'Início do curso técnico em Desenvolvimento de Sistemas pelo SENAI e algumas atividades de lógica.', en: 'Beginning of the technical course in Systems Development at SENAI and some logic activities.' } },
+  { data: { pt: 'abr 2025', en: 'Apr 2025' }, titulo: { pt: 'Primeiros projetos', en: 'First projects' }, texto: { pt: 'Desenvolvimento de alguns Projetos não documentados após a início do técnico.', en: 'Development of some undocumented projects after the start of the technical course.' } },
+  { data: { pt: 'out 2025', en: 'Oct 2025' }, titulo: { pt: 'Evoluindo na lógica e projetos', en: 'Evolution in logic and projects' }, texto: { pt: 'Atividades do curso técnico em C# e versionamento com Git.', en: 'Technical course assignments in C# and version control with Git.' } },
   { data: { pt: 'mar 2026', en: 'Mar 2026' }, titulo: { pt: 'Primeira API REST', en: 'First REST API' }, texto: { pt: 'Node.js, Express, Prisma e PostgreSQL.', en: 'Node.js, Express, Prisma and PostgreSQL.' } },
   { data: { pt: 'abr 2026', en: 'Apr 2026' }, titulo: { pt: 'Rastreabilidade de Ferramentas', en: 'Tool Tracking System' }, texto: { pt: 'Sistema com leitura NFC, MQTT e painel em tempo real.', en: 'System with NFC reading, MQTT and a real-time dashboard.' } },
+  { data: { pt: 'jul 2026', en: 'Jul 2026' }, titulo: { pt: 'Conclusão do curso técnico', en: 'Technical degree' }, texto: { pt: 'Técnico em Desenvolvimento de Sistemas pelo SENAI.', en: 'Systems Development Technician, SENAI.' } },
   { data: { pt: 'ago 2026', en: 'Aug 2026' }, titulo: { pt: 'Ultron', en: 'Ultron' }, texto: { pt: 'Assistente de voz local com LLM e automação residencial.', en: 'Local voice assistant with an LLM and home automation.' } },
-  { data: { pt: '2026', en: '2026' }, titulo: { pt: 'Conclusão do curso técnico', en: 'Technical degree' }, texto: { pt: 'Técnico em Desenvolvimento de Sistemas pelo SENAI.', en: 'Systems Development Technician, SENAI.' } },
+  { data: { pt: 'sep 2026', en: 'Sep 2026' }, titulo: { pt: 'Desenvolvimento de Projetos', en: 'Project Development' }, texto: { pt: 'Desenvolvimento de Projetos após a conclusão do técnico.', en: 'Project development after completing the technical degree.' } },
+  { data: { pt: 'dez 2026', en: 'Dec 2026' }, titulo: { pt: 'Projeto de Monitoramento NOC', en: 'NOC Monitoring Project' }, texto: { pt: 'Sistema de monitoramento para operações de TI.', en: 'Monitoring system for IT operations.' } },
 ];
 
 // Seção "Agora". Atualize quando mudar.

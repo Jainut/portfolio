@@ -1,7 +1,7 @@
 ---
 titulo: "Tally"
 ano: 2026
-ordem: 4
+ordem: 5
 stack: ["Node.js", "Baileys", "Supabase", "PostgreSQL", "Render"]
 cor: "#a78bfa"
 visual: "contador"
