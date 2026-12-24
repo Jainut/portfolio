@@ -1,7 +1,7 @@
 ---
 titulo: "Ultron"
 ano: 2026
-ordem: 2
+ordem: 3
 stack: ["TypeScript", "Node.js", "Python", "Whisper", "Ollama"]
 cor: "#ff4d4d"
 visual: "voz"
