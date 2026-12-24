@@ -1,6 +1,6 @@
 // Dados gerais do site. Edite aqui seus links e informações.
 export const site = {
-  nome: 'Henrique Gonçalves',
+  nome: 'Henrique Gonçalves Rodrigues',
   cidade: 'Contagem, MG',
   fuso: 'America/Sao_Paulo',
   links: {
@@ -16,6 +16,16 @@ export const site = {
 // Tecnologias por área (ícones do Simple Icons: https://icon-sets.iconify.design/simple-icons/).
 // "cor" é a cor da marca, usada no hover.
 export const tecnologias = [
+  { area: { pt: 'Suporte e NOC', en: 'Technical Support and NOC' }, itens: [
+    { nome: 'Windows', icone: 'ph:windows-logo', cor: '#0078D4' },
+    { nome: 'Linux', icone: 'simple-icons:linux', cor: '#FCC624' },
+    { nome: 'Redes de computadores', icone: 'ph:network', cor: '#FFFFFF' },
+    { nome: 'Chamados e troubleshooting', icone: 'ph:ticket', cor: '#FFFFFF' },
+    { nome: 'Prometheus', icone: 'simple-icons:prometheus', cor: '#E6522C' },
+    { nome: 'Grafana', icone: 'simple-icons:grafana', cor: '#F46800' },
+    { nome: 'Alertmanager', icone: 'ph:bell-ringing', cor: '#E6522C' },
+    { nome: 'Docker', icone: 'simple-icons:docker', cor: '#2496ED' },
+  ] },
   { area: { pt: 'Linguagens', en: 'Languages' }, itens: [
     { nome: 'JavaScript', icone: 'simple-icons:javascript', cor: '#F7DF1E' },
     { nome: 'TypeScript', icone: 'simple-icons:typescript', cor: '#3178C6' },
@@ -36,7 +46,6 @@ export const tecnologias = [
     { nome: 'PostgreSQL', icone: 'simple-icons:postgresql', cor: '#4169E1' },
     { nome: 'MySQL', icone: 'simple-icons:mysql', cor: '#4479A1' },
     { nome: 'SQLite', icone: 'simple-icons:sqlite', cor: '#4FB3E0' },
-    { nome: 'Supabase', icone: 'simple-icons:supabase', cor: '#3FCF8E' },
   ] },
   { area: { pt: 'Front-end', en: 'Front-end' }, itens: [
     { nome: 'React', icone: 'simple-icons:react', cor: '#61DAFB' },
@@ -56,33 +65,30 @@ export const tecnologias = [
     { nome: 'PowerShell', icone: 'simple-icons:powershell', cor: '#5391FE' },
     { nome: 'Git', icone: 'simple-icons:git', cor: '#F05032' },
     { nome: 'GitHub', icone: 'simple-icons:github', cor: '#FFFFFF' },
-    { nome: 'Oracle Cloud', icone: 'simple-icons:oracle', cor: '#F80000' },
     { nome: 'Render', icone: 'simple-icons:render', cor: '#FFFFFF' },
     { nome: 'Vercel', icone: 'simple-icons:vercel', cor: '#FFFFFF' },
-    { nome: 'Netlify', icone: 'simple-icons:netlify', cor: '#00C7B7' },
-    { nome: 'Power BI', icone: 'simple-icons:powerbi', cor: '#F2C811' },
   ] },
 ];
 
 // Trajetória: datas tiradas dos seus repositórios no GitHub.
 export const trajetoria = [
   { data: { pt: 'fev 2025', en: 'Feb 2025' }, titulo: { pt: 'Início do Técnico', en: 'Technical degree' }, texto: { pt: 'Início do curso técnico em Desenvolvimento de Sistemas pelo SENAI e algumas atividades de lógica.', en: 'Beginning of the technical course in Systems Development at SENAI and some logic activities.' } },
-  { data: { pt: 'abr 2025', en: 'Apr 2025' }, titulo: { pt: 'Primeiros projetos', en: 'First projects' }, texto: { pt: 'Desenvolvimento de alguns Projetos não documentados após a início do técnico.', en: 'Development of some undocumented projects after the start of the technical course.' } },
+  { data: { pt: 'abr 2025', en: 'Apr 2025' }, titulo: { pt: 'Primeiros projetos de programação', en: 'First programming projects' }, texto: { pt: 'Projetos iniciais de lógica e programação durante o curso técnico.', en: 'Early logic and programming projects during the technical course.' } },
   { data: { pt: 'out 2025', en: 'Oct 2025' }, titulo: { pt: 'Evoluindo na lógica e projetos', en: 'Evolution in logic and projects' }, texto: { pt: 'Atividades do curso técnico em C# e versionamento com Git.', en: 'Technical course assignments in C# and version control with Git.' } },
   { data: { pt: 'mar 2026', en: 'Mar 2026' }, titulo: { pt: 'Primeira API REST', en: 'First REST API' }, texto: { pt: 'Node.js, Express, Prisma e PostgreSQL.', en: 'Node.js, Express, Prisma and PostgreSQL.' } },
   { data: { pt: 'abr 2026', en: 'Apr 2026' }, titulo: { pt: 'Rastreabilidade de Ferramentas', en: 'Tool Tracking System' }, texto: { pt: 'Sistema com leitura NFC, MQTT e painel em tempo real.', en: 'System with NFC reading, MQTT and a real-time dashboard.' } },
   { data: { pt: 'jul 2026', en: 'Jul 2026' }, titulo: { pt: 'Conclusão do curso técnico', en: 'Technical degree' }, texto: { pt: 'Técnico em Desenvolvimento de Sistemas pelo SENAI.', en: 'Systems Development Technician, SENAI.' } },
   { data: { pt: 'ago 2026', en: 'Aug 2026' }, titulo: { pt: 'Ultron', en: 'Ultron' }, texto: { pt: 'Assistente de voz local com LLM e automação residencial.', en: 'Local voice assistant with an LLM and home automation.' } },
-  { data: { pt: 'sep 2026', en: 'Sep 2026' }, titulo: { pt: 'Desenvolvimento de Projetos', en: 'Project Development' }, texto: { pt: 'Desenvolvimento de Projetos após a conclusão do técnico.', en: 'Project development after completing the technical degree.' } },
-  { data: { pt: 'dez 2026', en: 'Dec 2026' }, titulo: { pt: 'Projeto de Monitoramento NOC', en: 'NOC Monitoring Project' }, texto: { pt: 'Sistema de monitoramento para operações de TI.', en: 'Monitoring system for IT operations.' } },
+  { data: { pt: 'sep 2026', en: 'Sep 2026' }, titulo: { pt: 'Automação e projetos pessoais', en: 'Automation and personal projects' }, texto: { pt: 'Desenvolvimento de automações e projetos após a conclusão do técnico.', en: 'Development of automations and projects after completing the technical course.' } },
+  { data: { pt: 'dez 2026', en: 'Dec 2026' }, titulo: { pt: 'Projeto de Monitoramento NOC', en: 'NOC Monitoring Project' }, texto: { pt: 'Stack de monitoramento NOC com Prometheus, Grafana, Alertmanager e Docker.', en: 'NOC monitoring stack with Prometheus, Grafana, Alertmanager and Docker.' } },
 ];
 
 // Seção "Agora". Atualize quando mudar.
 export const agora = {
-  atualizado: { pt: 'nov 2026', en: 'Nov 2026' },
+  atualizado: { pt: 'dez 2026', en: 'Dec 2026' },
   itens: [
-    { rotulo: { pt: 'Construindo', en: 'Building' }, texto: { pt: 'Ultron, assistente de voz local.', en: 'Ultron, a local voice assistant.' } },
-    { rotulo: { pt: 'Procurando', en: 'Looking for' }, texto: { pt: 'Vaga em Suporte Técnico, Operações de TI ou NOC.', en: 'A role in IT Support, IT Operations or NOC.' } },
-    { rotulo: { pt: 'Aberto a', en: 'Open to' }, texto: { pt: 'Projetos freelance de back-end, no Brasil e no exterior.', en: 'Back-end freelance projects, in Brazil and abroad.' } },
+    { rotulo: { pt: 'Construindo', en: 'Building' }, texto: { pt: 'Laboratório de suporte e monitoramento NOC', en: 'IT support and NOC monitoring lab' } },
+    { rotulo: { pt: 'Procurando', en: 'Looking for' }, texto: { pt: 'Suporte Técnico Júnior, NOC ou Desenvolvedor Full Stack Júnior, remoto no Brasil e disponibilidade para São Paulo', en: 'Junior Technical Support, NOC or Junior Full Stack Developer roles, remote in Brazil and available for São Paulo' } },
+    { rotulo: { pt: 'Aberto a', en: 'Open to' }, texto: { pt: 'Sistemas, APIs e automações para empresas', en: 'Systems, APIs and automations for companies' } },
   ],
 };
