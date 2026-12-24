@@ -1,7 +1,7 @@
 ---
 titulo: "Projeto Monitoramento NOC"
 ano: 2026
-ordem: 3
+ordem: 1
 stack: ["Docker", "Docker Compose", "Prometheus", "Grafana", "Alertmanager", "Python", "PromQL"]
 cor: "#34d399"
 visual: "monitoramento"
