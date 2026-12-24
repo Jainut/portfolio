@@ -1,7 +1,7 @@
 ---
 titulo: "Rastreabilidade de Ferramentas"
 ano: 2026
-ordem: 1
+ordem: 2
 stack: ["React", "Node.js", "PostgreSQL", "Prisma", "Socket.IO", "MQTT"]
 cor: "#ff7a3d"
 visual: "ferramentas"
