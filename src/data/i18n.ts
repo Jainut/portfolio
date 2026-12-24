@@ -3,10 +3,10 @@ export type Lang = 'pt' | 'en';
 
 export const t = {
   pt: {
-    cargo: 'Desenvolvedor full-stack',
+    cargo: 'Suporte Técnico, NOC e Desenvolvedor Full Stack Júnior',
     nav: { projetos: 'Projetos', sobre: 'Sobre', contato: 'Contato' },
-    heroTexto: 'Desenvolvedor full-stack com foco em back-end, sistemas em tempo real e integração com hardware.',
-    heroSub: 'Técnico em Desenvolvimento de Sistemas · SENAI',
+    heroTexto: 'Técnico em Desenvolvimento de Sistemas com prática em suporte, monitoramento NOC e aplicações full stack.',
+    heroSub: 'SENAI · Inglês avançado · Remoto no Brasil e disponibilidade para São Paulo',
     agoraAqui: 'horário local',
     cv: 'Baixar currículo',
     terminalDica: 'ou digite “ultron”',
@@ -38,7 +38,7 @@ export const t = {
     atualizado: 'atualizado em',
     sobre: 'Sobre',
     sobreTexto:
-      'Sou técnico em Desenvolvimento de Sistemas pelo SENAI. Trabalho principalmente com Node.js, TypeScript e PostgreSQL, desenvolvendo APIs, integrações em tempo real com Socket.IO e MQTT e aplicações completas, do banco de dados ao deploy. Busco uma oportunidade em Suporte Técnico, Operações de TI ou Monitoramento (NOC).',
+      'Sou técnico em Desenvolvimento de Sistemas pelo SENAI, concluído em 2026, em busca da primeira oportunidade profissional em TI. Tenho conhecimento prático de Windows e Linux, fundamentos de redes, abertura e acompanhamento de chamados, troubleshooting, documentação e escalonamento. Construí uma stack de monitoramento NOC com Docker, Prometheus, Grafana e Alertmanager e desenvolvo aplicações com JavaScript, TypeScript, Node.js, Express, React, PostgreSQL e Prisma.',
     contato: 'Contato',
     voltar: 'Projetos',
     proximo: 'Próximo',
@@ -49,10 +49,10 @@ export const t = {
     rel: { agora: 'agora mesmo', min: 'há {n} min', h: 'há {n} h', d: 'há {n} dias', d1: 'ontem' },
   },
   en: {
-    cargo: 'Full-stack developer',
+    cargo: 'Technical Support, NOC and Junior Full Stack Developer',
     nav: { projetos: 'Work', sobre: 'About', contato: 'Contact' },
-    heroTexto: 'Full-stack developer focused on back-end, real-time systems and hardware integration.',
-    heroSub: 'Systems Development Technician · SENAI, Brazil',
+    heroTexto: 'Systems Development Technician with hands-on practice in IT support, NOC monitoring and full stack applications.',
+    heroSub: 'SENAI, Brazil · Advanced English · Remote in Brazil and available for São Paulo',
     agoraAqui: 'local time',
     cv: 'Download résumé',
     terminalDica: 'or type “ultron”',
@@ -84,7 +84,7 @@ export const t = {
     atualizado: 'updated',
     sobre: 'About',
     sobreTexto:
-      "I'm a Systems Development Technician (SENAI, Brazil). I work mainly with Node.js, TypeScript and PostgreSQL, building APIs, real-time integrations with Socket.IO and MQTT, and complete applications from database to deployment. I'm looking for an opportunity in IT Support, IT Operations or Network Operations (NOC).",
+      "I'm a Systems Development Technician from SENAI, completed in 2026, seeking my first professional opportunity in IT. I have practical knowledge of Windows and Linux, networking fundamentals, ticket registration and follow-up, troubleshooting, documentation and escalation. I built a NOC monitoring stack with Docker, Prometheus, Grafana and Alertmanager, and I develop applications with JavaScript, TypeScript, Node.js, Express, React, PostgreSQL and Prisma.",
     contato: 'Contact',
     voltar: 'Work',
     proximo: 'Next',
